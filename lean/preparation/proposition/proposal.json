@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $E$ be a finite nonempty set equipped with a preorder $\\tau$ (a reflexive, transitive relation)",
+      "id": "ground-set",
+      "lean_fragment": "∀ (E : Type*) [Fintype E] [Preorder E] [Nonempty E] (k l : ℕ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An order ideal is a subset $I\\subseteq E$ closed downwards under $\\tau$. Define the preorder polytope\n$$Q_\\tau=\\left\\{x\\in\\mathbb R^E:\\ x_e\\ge 0\\ (e\\in E),\\ \\sum_{e\\in I}x_e\\le |I|\\ \\text{for every order ideal }I\\right\\}.$$",
+      "id": "order-ideals-and-polytope",
+      "lean_fragment": "{x : E → ℕ // ∀ I : Finset E,\n    (∀ a b : E, a ≤ b → b ∈ I → a ∈ I) →\n      (∑ e ∈ I, x e) ≤ l * I.card}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The coordinates are indexed by the elements of $E$, including distinct elements equivalent under the preorder. For $\\ell\\ge 0$, the lattice points of $\\ell Q_\\tau$ are exactly the vectors $a:E\\to\\mathbb N$ satisfying $\\sum_{e\\in I}a_e\\le\\ell|I|$ for every order ideal $I$.",
+      "id": "dilated-lattice-points",
+      "lean_fragment": "abbrev ACPreorderLatticePoints (E : Type*) [Preorder E] (l : ℕ) :=\n  {x : E → ℕ // ∀ I : Finset E,\n    (∀ a b : E, a ≤ b → b ∈ I → a ∈ I) →\n      (∑ e ∈ I, x e) ≤ l * I.card}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $k,\\ell\\in\\mathbb N$ (including zero), let $\\nabla_\\tau(k,\\ell)$ be the number of weak $k$-multichains of lattice points in $\\ell Q_\\tau$, ordered coordinatewise. Thus a multichain is a sequence $x^{(1)}\\le\\cdots\\le x^{(k)}$ in that lattice-point poset, with repeated points permitted.",
+      "id": "weak-multichains",
+      "lean_fragment": "abbrev ACPreorderMultichains (E : Type*) [Preorder E] (k l : ℕ) :=\n  {c : Fin k → ACPreorderLatticePoints E l // Monotone c}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The empty multichain is unique, and $0 Q_\\tau=\\{0\\}$. The full set $E$ is an order ideal, so the lattice-point sets are finite.",
+      "id": "finite-count-and-zero-indices",
+      "lean_fragment": "Nat.card (ACPreorderMultichains E k l) =\n      Nat.card (ACPreorderMultichains Eᵒᵈ l k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that\n$$\\nabla_\\tau(k,\\ell)=\\nabla_{\\tau^*}(\\ell,k)$$\nfor every such preorder and every pair of nonnegative indices. Equivalently, $\\nabla_\\tau$ is the transpose of $\\nabla_{\\tau^*}$.",
+      "id": "transpose-identity",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (E : Type*) [Fintype E] [Preorder E] [Nonempty E] (k l : ℕ),\n    Nat.card (ACPreorderMultichains E k l) =\n      Nat.card (ACPreorderMultichains Eᵒᵈ l k)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-064815a9ac677b9746a38ac6f9533297335409be",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target expresses the transpose entry by entry using the cardinalities of finite types of weak multichains. It includes zero chain length and zero dilation.",
+      "credit": "Christos A. Athanasiadis and Frédéric Chapoton posed Conjecture 4.2 in arXiv:2605.26916v1. Their Theorem 1.5(b) proves the scalar identity and Proposition 4.3 gives the chain-preorder case. The later full finite-preorder theorem is separately attributed to TrureTuring at fixed revision 60e05b8f00446405fcf3d4251896a4c004852ef7.",
+      "motivation": "Scalar Ehrhart–Zeta duality compares the entries with one index fixed to one. The matrix conjecture asks for this correspondence at every chain length and dilation.",
+      "statement": "Let $E$ be a finite nonempty set equipped with a preorder $\\tau$ (a reflexive, transitive relation), and let $\\tau^*$ be the opposite preorder. An order ideal is a subset $I\\subseteq E$ closed downwards under $\\tau$. Define the preorder polytope\n$$Q_\\tau=\\left\\{x\\in\\mathbb R^E:\\ x_e\\ge 0\\ (e\\in E),\\ \\sum_{e\\in I}x_e\\le |I|\\ \\text{for every order ideal }I\\right\\}.$$\nFor $k,\\ell\\in\\mathbb N$ (including zero), let $\\nabla_\\tau(k,\\ell)$ be the number of weak $k$-multichains of lattice points in $\\ell Q_\\tau$, ordered coordinatewise. Thus a multichain is a sequence $x^{(1)}\\le\\cdots\\le x^{(k)}$ in that lattice-point poset, with repeated points permitted.\n\nProve that\n$$\\nabla_\\tau(k,\\ell)=\\nabla_{\\tau^*}(\\ell,k)$$\nfor every such preorder and every pair of nonnegative indices. Equivalently, $\\nabla_\\tau$ is the transpose of $\\nabla_{\\tau^*}$.",
+      "title": "Athanasiadis–Chapoton Conjecture 4.2 on matrix Ehrhart–Zeta duality"
+    },
+    "zh": {
+      "contribution": "Lean 目标用有限弱多重链类型的基数逐项表达矩阵转置，并包含链长度为零与膨胀倍数为零的情形。",
+      "credit": "Christos A. Athanasiadis 与 Frédéric Chapoton 在 arXiv:2605.26916v1 中提出猜想 4.2，定理 1.5(b) 证明标量恒等式，命题 4.3 证明链预序特例。一般有限预序的后续定理另归功于固定提交 60e05b8f00446405fcf3d4251896a4c004852ef7 中的 TrureTuring。",
+      "motivation": "标量 Ehrhart–Zeta 对偶性对应一个指标固定为一的情形。矩阵猜想将比较范围扩展到任意多重链长度和膨胀倍数。",
+      "statement": "设 $E$ 是有限非空集合，$\\tau$ 是 $E$ 上的预序（自反且传递的关系），$\\tau^*$ 是其对偶预序。序理想是按照 $\\tau$ 向下封闭的子集 $I\\subseteq E$。定义预序多面体\n$$Q_\\tau=\\left\\{x\\in\\mathbb R^E:\\ x_e\\ge 0\\ (e\\in E),\\ \\sum_{e\\in I}x_e\\le |I|\\ \\text{对每个序理想 }I\\right\\}.$$\n对 $k,\\ell\\in\\mathbb N$（包含零），记 $\\nabla_\\tau(k,\\ell)$ 为 $\\ell Q_\\tau$ 的格点按照逐坐标偏序所组成的弱 $k$ 元多重链数。这里，多重链是格点偏序集内的序列 $x^{(1)}\\le\\cdots\\le x^{(k)}$，允许重复格点。\n\n证明对于任意这样的预序和任意一对非负整数指标，\n$$\\nabla_\\tau(k,\\ell)=\\nabla_{\\tau^*}(\\ell,k).$$\n等价地，矩阵 $\\nabla_\\tau$ 是 $\\nabla_{\\tau^*}$ 的转置。",
+      "title": "Athanasiadis–Chapoton 猜想 4.2：矩阵 Ehrhart–Zeta 对偶性"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-051312-F581-AthanasiadisChapotonMatrixEhrhartZetaDuality",
+  "review_scope": {
+    "boundary_cases": "At k = 0 there is one monotone map from the empty index type. At l = 0 the full-set bound forces every coordinate to be zero, giving a single lattice point and a single multichain of each length.",
+    "correspondence": {
+      "conclusion": "The left cardinality counts length k at dilation l for E. The right cardinality counts length l at dilation k for the opposite preorder Eᵒᵈ, exactly the transposed entry.",
+      "correspondence": "Natural coordinates and the scaled all-ideal bound encode the dilated lattice points. The subtype order comes from coordinatewise order, and monotone maps on Fin k encode weak sequences of exactly k elements.",
+      "definitions": "Equation (2) defines the polytope by nonnegative real coordinates and every order-ideal bound. Sections 2.1–2.3 and 3.3 give the finite nonempty ground set, downsets, weak multichains and product order.",
+      "hypotheses": "The source quantifies over all preorders on finite nonempty sets and over both nonnegative indices. In Lean these are a type E with Fintype, Preorder and Nonempty, and natural numbers k and l.",
+      "reviewer": "site-review-D_iRO0pGNVLpJ_37aKNK_aEFEB8jByIBbUNzkZpJu8Y",
+      "scope": "The target is the complete matrix assertion of Conjecture 4.2. The scalar identity in Theorem 1.5(b) and the chain-preorder case in Proposition 4.3 are established restrictions in the cited paper.",
+      "source_statement": "Conjecture 4.2 in §4.2, printed and PDF p. 11 of arXiv:2605.26916v1, asks whether the matrix of every preorder equals the transpose of the matrix of its opposite preorder."
+    },
+    "dependencies": "The frozen file imports Mathlib. Its statement uses finite sets and sums, natural-number functions, the induced order on subtypes, monotonicity, order duality and Nat.card.",
+    "domains": "Each ground-set element indexes one coordinate even when equivalent to another element. Every subset of finite E is represented by a Finset E. Both matrix indices and all lattice coordinates are natural numbers.",
+    "nonvacuity": "For any admitted E and dilation the zero vector satisfies every bound. Constant sequences are monotone, and each coordinate of any point is bounded by l times the cardinality of the full ground set.",
+    "preparer": "site-publication-064815a9ac677b9746a38ac6f9533297335409be",
+    "reviewer": "site-review-D_iRO0pGNVLpJ_37aKNK_aEFEB8jByIBbUNzkZpJu8Y",
+    "source_sha256": "99ed72f535d05ae60a830f2f246f672e7df67489bc2eef648c7335a46100ddc5",
+    "target_digest": "06c545f957315f80076f5e43d369ebacb14647b5490492c023228e696b070465"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Christos A. Athanasiadis",
+      "Frédéric Chapoton"
+    ],
+    "locator": "Section 4.2, Conjecture 4.2, printed page 11 (PDF page 11). Definitions in equation (2), p. 2, Sections 2.1–2.3, p. 4, and Section 3.3, p. 9.",
+    "path": "README.md",
+    "prior_credit": "Athanasiadis and Chapoton posed the matrix identity in Conjecture 4.2 (2026), proved the scalar duality in Theorem 1.5(b), and proved the chain-preorder case in Proposition 4.3. The TrureTuring endpoint MatrixEhrhartZeta.matrix_duality at fixed revision 60e05b8f00446405fcf3d4251896a4c004852ef7 proves the full finite-preorder cardinality equality.",
+    "revision": "064815a9ac677b9746a38ac6f9533297335409be",
+    "sha256": "99ed72f535d05ae60a830f2f246f672e7df67489bc2eef648c7335a46100ddc5"
+  },
+  "source_digest": "99ed72f535d05ae60a830f2f246f672e7df67489bc2eef648c7335a46100ddc5",
+  "sources": {
+    "README.md": {
+      "sha256": "99ed72f535d05ae60a830f2f246f672e7df67489bc2eef648c7335a46100ddc5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\nabbrev ACPreorderLatticePoints (E : Type*) [Preorder E] (l : ℕ) :=\n  {x : E → ℕ // ∀ I : Finset E,\n    (∀ a b : E, a ≤ b → b ∈ I → a ∈ I) →\n      (∑ e ∈ I, x e) ≤ l * I.card}\n\nabbrev ACPreorderMultichains (E : Type*) [Preorder E] (k l : ℕ) :=\n  {c : Fin k → ACPreorderLatticePoints E l // Monotone c}\n\ndef wishpool_target_prop : Prop :=\n  ∀ (E : Type*) [Fintype E] [Preorder E] [Nonempty E] (k l : ℕ),\n    Nat.card (ACPreorderMultichains E k l) =\n      Nat.card (ACPreorderMultichains Eᵒᵈ l k)\n",
+    "state": "preparing",
+    "target_digest": "06c545f957315f80076f5e43d369ebacb14647b5490492c023228e696b070465"
+  },
+  "target_id": "proposition"
+}
