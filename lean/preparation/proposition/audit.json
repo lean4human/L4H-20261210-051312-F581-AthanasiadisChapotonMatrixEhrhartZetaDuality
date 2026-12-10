@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A singleton carrier is admitted. An empty carrier lies outside the paper’s ground-set convention in §2.1.",
+      "clause": "ground-set",
+      "conclusion": "The matrix equality is required for the cardinality types built from this same carrier and its order dual.",
+      "definitions": "The Preorder instance supplies its weak relation and the reflexivity and transitivity requirements from the source.",
+      "dependencies": "The binder uses the Mathlib finite-type, preorder and nonempty interfaces and quantifies over both natural indices.",
+      "hypotheses": "Fintype and Nonempty implement the stated ground-set conditions. Preorder allows equivalent distinct elements.",
+      "nonvacuity": "A singleton with its reflexive order gives a concrete instance of every ground-set hypothesis.",
+      "quantifiers": "Every finite nonempty carrier and every preorder on that carrier are admitted by the outer universal binder.",
+      "scope_and_credit": "Section 2.2 of Athanasiadis and Chapoton fixes the preorder domain and distinguishes elements from their equivalence classes.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty ideal gives zero on both sides. The full ground set is also an ideal and its inequality bounds every coordinate.",
+      "clause": "order-ideals-and-polytope",
+      "conclusion": "At dilation one the inequality is exactly the lattice-point version of Equation (2). At l it uses the scaled bound.",
+      "definitions": "The closure condition expresses a downset of the given preorder. Finite ground sets let Finset represent every such subset.",
+      "dependencies": "Finite-set membership and card encode the subset and its size. The finite sum uses the natural coordinates indexed by I.",
+      "hypotheses": "Coordinates are nonnegative by type. The bound is imposed only for I satisfying the downward closure premise.",
+      "nonvacuity": "The zero function satisfies every ideal inequality and the zero real vector belongs to the original polytope.",
+      "quantifiers": "The subtype tests every Finset I. The premise tests every pair a and b, comparing a to each b in I.",
+      "scope_and_credit": "Equation (2) on p. 2 and §2.2 on p. 4 of arXiv:2605.26916v1 give the inequalities and ideal definition used here.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When l is zero the full-set inequality forces the zero vector. This is the lattice-point set of zero times the polytope.",
+      "clause": "dilated-lattice-points",
+      "conclusion": "The members of ACPreorderLatticePoints are exactly the vectors used in the matrix entry at dilation l.",
+      "definitions": "Lattice points become natural-valued coordinate functions on E. Scaling the polytope multiplies every ideal bound by l.",
+      "dependencies": "The natural codomain and Mathlib Finset sums encode the inequalities without defining an ambient real polytope in Lean.",
+      "hypotheses": "When l is positive, dividing a nonnegative vector by l verifies the reverse implication of the scaling description.",
+      "nonvacuity": "The zero vector is a point at every dilation. The full-set inequality gives a finite range for every coordinate.",
+      "quantifiers": "The equivalence is used at every integer dilation l, for each point vector and all order ideals of its carrier.",
+      "scope_and_credit": "The encoding combines Equation (2) with the use of lattice points of the dilation in §4.2, keeping all original element labels.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Fin 0 admits one function into the lattice-point type, and its monotonicity condition holds vacuously.",
+      "clause": "weak-multichains",
+      "conclusion": "The subtype represents exactly the sequences counted by the matrix entry, with k as length and l as dilation.",
+      "definitions": "The induced order on the point subtype is the product order on natural-valued functions. Monotone maps give weak multichains.",
+      "dependencies": "Mathlib supplies the order on Fin k, the product order on functions, the subtype order and the Monotone predicate.",
+      "hypotheses": "Every entry of a multichain belongs to the dilation l type. Equality at adjacent indices is permitted by the weak order.",
+      "nonvacuity": "For every positive k, the constant map at the zero lattice point is a weak multichain.",
+      "quantifiers": "For each natural k and l the domain Fin k has exactly k indices, and monotonicity applies to each ordered pair of indices.",
+      "scope_and_credit": "The multichain convention comes from §2.3, the product order from §3.3, and the entry definition from §4.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The proof of uniqueness at zero length uses the empty domain. At zero dilation it uses the singleton codomain.",
+      "clause": "finite-count-and-zero-indices",
+      "conclusion": "The point and multichain types are finite. At either zero index both sides of the equality count exactly one sequence.",
+      "definitions": "Cardinality counts the finite point sequences. At k = 0 the sequence is empty, and at l = 0 it uses the unique zero vector.",
+      "dependencies": "Nat.card applies to the subtypes. Finiteness follows from the bounds and the finite domains E and Fin k.",
+      "hypotheses": "Finiteness of E and the scaled bound for its full ideal put each coordinate in a finite interval of natural numbers.",
+      "nonvacuity": "Each chain type contains the constant zero sequence, or the empty sequence when its length is zero.",
+      "quantifiers": "The two zero cases are included for all ground sets and every value of the other natural index.",
+      "scope_and_credit": "Section 4.2 explicitly states that the matrix row and column at index zero are constant one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equality includes both zero-index identities and the scalar comparison at index one cited immediately before the conjecture.",
+      "clause": "transpose-identity",
+      "conclusion": "The equality identifies entry (k,l) with entry (l,k) for the opposite preorder, giving precisely the asserted transpose.",
+      "definitions": "OrderDual reverses the preorder on the same carrier. The right type uses length l and dilation k, preserving the coordinate labels.",
+      "dependencies": "The identity uses the local point and multichain definitions with Mathlib OrderDual and Nat.card.",
+      "hypotheses": "The goal uses only the stated finite nonempty preorder and natural indices. No comparability beyond the preorder axioms is assumed.",
+      "nonvacuity": "Both sides count finite, inhabited sequence types, including for carriers with equivalent distinct elements.",
+      "quantifiers": "The target quantifies over every finite nonempty preorder and every pair of natural indices, as the infinite matrix requires.",
+      "scope_and_credit": "Athanasiadis and Chapoton posed full matrix duality in Conjecture 4.2. Their Proposition 4.3 proves the chain-preorder restriction.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3877bcc32e7566fea13800119f8f13a857fba10c0bb67bf31c53549f1ec5f7d0",
+  "repository": "lean4human/L4H-20261210-051312-F581-AthanasiadisChapotonMatrixEhrhartZetaDuality",
+  "reviewer_operation": "site-review-D_iRO0pGNVLpJ_37aKNK_aEFEB8jByIBbUNzkZpJu8Y",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The audit covers the whole of Conjecture 4.2 in §4.2 of arXiv:2605.26916v1. Equation (2), §§2.1–2.3 and §3.3 determine the finite nonempty ground set, coordinates on elements, order ideals, scaled lattice points and weak coordinatewise chains. The text immediately before the conjecture gives all nonnegative row and column indices, including the two zero cases. The final clause matches both exchanges in the entrywise equality. Theorem 1.5(b) and Proposition 4.3 establish restrictions of the same assertion and impose no extra hypotheses on the conjecture.",
+  "source_digest": "99ed72f535d05ae60a830f2f246f672e7df67489bc2eef648c7335a46100ddc5",
+  "target_id": "proposition"
+}

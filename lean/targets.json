@@ -24,6 +24,30 @@
           "value": "矩阵恒等式将标量 Ehrhart–Zeta 对偶性推广到所有膨胀倍数和多重链长度的组合，联系预序和其对偶预序的全部 zeta 多项式列。"
         }
       },
+      "review": {
+        "boundary_cases": "At k = 0 there is one monotone map from the empty index type. At l = 0 the full-set bound forces every coordinate to be zero, giving a single lattice point and a single multichain of each length.",
+        "correspondence": {
+          "conclusion": "The left cardinality counts length k at dilation l for E. The right cardinality counts length l at dilation k for the opposite preorder Eᵒᵈ, exactly the transposed entry.",
+          "correspondence": "Natural coordinates and the scaled all-ideal bound encode the dilated lattice points. The subtype order comes from coordinatewise order, and monotone maps on Fin k encode weak sequences of exactly k elements.",
+          "definitions": "Equation (2) defines the polytope by nonnegative real coordinates and every order-ideal bound. Sections 2.1–2.3 and 3.3 give the finite nonempty ground set, downsets, weak multichains and product order.",
+          "hypotheses": "The source quantifies over all preorders on finite nonempty sets and over both nonnegative indices. In Lean these are a type E with Fintype, Preorder and Nonempty, and natural numbers k and l.",
+          "reviewer": "site-review-D_iRO0pGNVLpJ_37aKNK_aEFEB8jByIBbUNzkZpJu8Y",
+          "scope": "The target is the complete matrix assertion of Conjecture 4.2. The scalar identity in Theorem 1.5(b) and the chain-preorder case in Proposition 4.3 are established restrictions in the cited paper.",
+          "source_statement": "Conjecture 4.2 in §4.2, printed and PDF p. 11 of arXiv:2605.26916v1, asks whether the matrix of every preorder equals the transpose of the matrix of its opposite preorder."
+        },
+        "dependencies": "The frozen file imports Mathlib. Its statement uses finite sets and sums, natural-number functions, the induced order on subtypes, monotonicity, order duality and Nat.card.",
+        "domains": "Each ground-set element indexes one coordinate even when equivalent to another element. Every subset of finite E is represented by a Finset E. Both matrix indices and all lattice coordinates are natural numbers.",
+        "evidence": {
+          "audit_sha256": "12fdee733cd17c3c6ab294a448bb8ec5cfc8546c545a537e1f0e6ddbeb1779a0",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3877bcc32e7566fea13800119f8f13a857fba10c0bb67bf31c53549f1ec5f7d0"
+        },
+        "nonvacuity": "For any admitted E and dilation the zero vector satisfies every bound. Constant sequences are monotone, and each coordinate of any point is bounded by l times the cardinality of the full ground set.",
+        "preparer": "site-publication-064815a9ac677b9746a38ac6f9533297335409be",
+        "reviewer": "site-review-D_iRO0pGNVLpJ_37aKNK_aEFEB8jByIBbUNzkZpJu8Y",
+        "source_sha256": "99ed72f535d05ae60a830f2f246f672e7df67489bc2eef648c7335a46100ddc5",
+        "target_digest": "06c545f957315f80076f5e43d369ebacb14647b5490492c023228e696b070465"
+      },
       "source": {
         "authors": [
           "Christos A. Athanasiadis",
@@ -35,7 +59,7 @@
         "revision": "064815a9ac677b9746a38ac6f9533297335409be",
         "sha256": "99ed72f535d05ae60a830f2f246f672e7df67489bc2eef648c7335a46100ddc5"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "06c545f957315f80076f5e43d369ebacb14647b5490492c023228e696b070465"
     }
   }
